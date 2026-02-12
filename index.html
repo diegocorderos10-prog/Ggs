@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pamela, be my Valentine! ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@700&display=swap" rel="stylesheet">
+<style>
+  * {margin: 0; padding: 0; box-sizing: border-box;}
+  body {
+    height: 100vh;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(120deg, #FFB6C1, #FF69B4, #FFD700);
+    overflow: hidden;
+    text-align: center;
+    color: #fff;
+  }
+
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 4em;
+    margin-top: 20px;
+    text-shadow: 2px 2px #FF1493;
+  }
+
+  p {
+    font-size: 1.8em;
+    text-shadow: 1px 1px #FF1493;
+    margin-bottom: 20px;
+  }
+
+  .dog-container img {
+    width: 200px;
+    margin: 10px;
+    border-radius: 20px;
+    border: 3px solid #fff;
+    box-shadow: 3px 3px 15px #333;
+  }
+
+  button {
+    font-size: 26px;
+    padding: 15px 40px;
+    margin: 20px;
+    cursor: pointer;
+    border: none;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    position: relative;
+    font-weight: bold;
+  }
+
+  #yesBtn {
+    background-color: #32CD32;
+    color: #fff;
+  }
+
+  #noBtn {
+    background-color: #FF4500;
+    color: #fff;
+  }
+
+  /* Falling hearts animation */
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(45deg);
+    animation: fall linear infinite;
+  }
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+  }
+  .heart::before { top: -10px; left: 0; }
+  .heart::after { left: 10px; top: 0; }
+
+  @keyframes fall {
+    0% { transform: translateY(-50px) rotate(45deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(45deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Pamela, will you be my Valentine? ❤️</h1>
+<p>Do you want a Sephora gift card? 💝</p>
+
+<div class="dog-container">
+  <img src="https://img.icons8.com/color/256/husky.png" alt="Cartoon Husky">
+  <img src="https://img.icons8.com/color/256/dog-front-view.png" alt="Cartoon Black Belgian Malinois">
+</div>
+
+<button id="yesBtn">Yes!</button>
+<button id="noBtn">No!</button>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+let yesSize = 1; // multiplier for yes button
+
+// Make No button dodge and Yes grow HUGE
+noBtn.addEventListener("mouseenter", () => {
+  // Move No randomly
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  // Grow Yes button faster
+  yesSize += 0.3;
+  yesBtn.style.transform = `scale(${yesSize})`;
+});
+
+// Redirect Yes button to Sephora gift card
+yesBtn.addEventListener("click", () => {
+  window.location.href = "YOUR_SEPHORA_LINK_HERE";
+});
+
+// Falling hearts
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.animationDuration = 3 + Math.random() * 3 + 's';
+  document.body.appendChild(heart);
+  setTimeout(() => { heart.remove(); }, 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
